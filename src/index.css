@@ -1,0 +1,19 @@
+:root {
+  --font-family-sans-serif: "Inter", sans-serif;
+  --color-salt-100: #ffffff;
+  --color-salt-300: #f4f4f3;
+  --color-salt-500: #dcdcdc;
+  --color-salt-900: #525257;
+  --color-salt-1000: #1c1c1c;
+  --color-guava-100: #fff3ef;
+  --color-guava-500: #f45d48;
+  --color-kale-100: #f7fcfc;
+  --color-kale-500: #0a8080;
+  --color-kale-800: #005961;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans-serif);
+  color: var(--color-salt-900);
+}
