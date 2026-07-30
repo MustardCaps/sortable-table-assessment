@@ -1,0 +1,10 @@
+.searchInputWrapper {
+  padding: 0;
+  position: relative;
+  margin: 10px;
+}
+.searchInput {
+  padding: 10px 10px 10px 30px;
+  border-radius: 30px;
+  font-size: 1rem;
+}
