@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export default function useDebounce<T>(value: T, delay = 150): T {
   const [debounced, setDebounced] = useState(value);

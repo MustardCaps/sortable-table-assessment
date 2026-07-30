@@ -1,11 +1,11 @@
-import { useEffect, useCallback, useState } from 'react';
+import { useEffect, useCallback, useState } from "react";
 
-import type { City } from './api/getCities';
-import { getCities } from './api/getCities';
+import type { City } from "./api/getCities";
+import { getCities } from "./api/getCities";
 
-import { RootLayout } from './features/RootLayout';
+import { RootLayout } from "./features/RootLayout";
 
-import SearchInput from './components/SearchInput/SearchInput';
+import SearchInput from "./components/SearchInput/SearchInput";
 
 const App = () => {
   const [cities, setCities] = useState<City[]>([]);
@@ -20,13 +20,13 @@ const App = () => {
         setError(err);
       } else {
         // Handle non-Error exceptions
-        setError(new Error('An unexpected error occurred'));
+        setError(new Error("An unexpected error occurred"));
       }
     }
   }, []);
 
   useEffect(() => {
-    runSearch('');
+    runSearch("");
   }, [runSearch]);
 
   return (

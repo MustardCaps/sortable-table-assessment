@@ -1,6 +1,6 @@
-import React, { useState, useEffect, memo } from 'react';
-import type { ChangeEvent } from 'react';
-import useDebounce from '../../hooks/useDebounce';
+import React, { useState, useEffect, memo } from "react";
+import type { ChangeEvent } from "react";
+import useDebounce from "../../hooks/useDebounce";
 
 interface SearchInputProps {
   onSearch: (term: string) => void;
@@ -10,10 +10,10 @@ interface SearchInputProps {
 
 function SearchInput({
   delay = 150,
-  placeholder = 'Search',
+  placeholder = "Search",
   onSearch,
 }: SearchInputProps) {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const debouncedQuery = useDebounce(searchTerm, delay);
 
   useEffect(() => {
@@ -39,6 +39,6 @@ function SearchInput({
   );
 }
 
-SearchInput.displayName = 'SearchInput';
+SearchInput.displayName = "SearchInput";
 
 export default memo(SearchInput);
