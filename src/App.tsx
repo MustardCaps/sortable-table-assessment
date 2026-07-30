@@ -1,13 +1,13 @@
-import { useEffect, useCallback, useState } from "react";
-import type { ChangeEvent } from "react";
+import { useEffect, useCallback, useState } from 'react';
 
-import type { City } from "./api/getCities";
-import { getCities } from "./api/getCities";
+import type { City } from './api/getCities';
+import { getCities } from './api/getCities';
 
-import { RootLayout } from "./features/RootLayout";
+import { RootLayout } from './features/RootLayout';
+
+import SearchInput from './components/SearchInput/SearchInput';
 
 const App = () => {
-  const [searchTerm, setSearchTerm] = useState("");
   const [cities, setCities] = useState<City[]>([]);
   const [error, setError] = useState<Error | null>(null);
 
@@ -20,32 +20,19 @@ const App = () => {
         setError(err);
       } else {
         // Handle non-Error exceptions
-        setError(new Error("An unexpected error occurred"));
+        setError(new Error('An unexpected error occurred'));
       }
     }
   }, []);
 
   useEffect(() => {
-    runSearch(searchTerm);
-  }, [runSearch, searchTerm]);
-
-  const onSearchTermChange = async (event: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(event.currentTarget.value);
-  };
+    runSearch('');
+  }, [runSearch]);
 
   return (
     <RootLayout>
       <h1>City List</h1>
-      <form>
-        <label htmlFor="search">Search</label>
-        <input
-          id="search"
-          name="search"
-          type="text"
-          value={searchTerm}
-          onChange={onSearchTermChange}
-        />
-      </form>
+      <SearchInput placeholder="Search for a city" onSearch={runSearch} />
       {error ? (
         <div>{`Eek! ${error.message}`}</div>
       ) : (
