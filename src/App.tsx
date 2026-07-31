@@ -1,39 +1,63 @@
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState } from 'react';
 
-import type { City } from "./api/getCities";
-import { getCities } from "./api/getCities";
+import type { City } from './api/getCities';
+import { searchCities } from './api/searchCities';
 
-import { RootLayout } from "./features/RootLayout";
+import { RootLayout } from './features/RootLayout';
 
-import SearchInput from "./components/SearchInput/SearchInput";
+import SearchInput from './components/SearchInput/SearchInput';
+import SortableTable from './components/SortableTable/SortableTable';
+
+import { DEFAULT_PAGE_SIZE_OPTIONS } from './components/SortableTable/TablePagination';
 
 const App = () => {
   const [cities, setCities] = useState<City[]>([]);
   const [error, setError] = useState<Error | null>(null);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(
+    DEFAULT_PAGE_SIZE_OPTIONS[0],
+  );
+  const [totalPages, setTotalPages] = useState<number>(0);
+  const [searchTerm, setSearchTerm] = useState<string>('');
 
-  const runSearch = useCallback(async (term: string) => {
-    try {
-      const searchResult = await getCities({ searchTerm: term });
-      setCities(searchResult);
-    } catch (err) {
-      if (err instanceof Error) {
-        setError(err);
-      } else {
-        // Handle non-Error exceptions
-        setError(new Error("An unexpected error occurred"));
-      }
-    }
+  const onSearch = useCallback((term: string) => {
+    setCurrentPage(1);
+    setSearchTerm(term);
+  }, []);
+
+  const onPageSizeChange = useCallback((pageSize: number) => {
+    setCurrentPage(1);
+    setPageSize(pageSize);
   }, []);
 
   useEffect(() => {
-    runSearch("");
-  }, [runSearch]);
+    searchCities({ currentPage, pageSize, searchTerm })
+      .then(({ cities, totalPages }) => {
+        setCities(cities);
+        setTotalPages(totalPages);
+      })
+      .catch((err) => {
+        setError(
+          err instanceof Error
+            ? err
+            : new Error('An unexpected error occurred'),
+        );
+      });
+  }, [pageSize, currentPage, searchTerm]);
 
   return (
     <RootLayout>
       <h1>City List</h1>
-      <SearchInput placeholder="Search for a city" onSearch={runSearch} />
-      {error ? (
+      <SearchInput placeholder="Search for a city" onSearch={onSearch} />
+      <SortableTable
+        data={cities}
+        currentPage={currentPage}
+        pageSize={pageSize}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+        onPageSizeChange={onPageSizeChange}
+      />
+      {/* {error ? (
         <div>{`Eek! ${error.message}`}</div>
       ) : (
         <div>
@@ -41,7 +65,7 @@ const App = () => {
             <div key={s.id}>{JSON.stringify(s)}</div>
           ))}
         </div>
-      )}
+      )} */}
     </RootLayout>
   );
 };

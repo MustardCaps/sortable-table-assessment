@@ -1,0 +1,39 @@
+.tableContainer {
+  width: 100%;
+  background: var(--color-salt-100);
+  border: 1px solid var(--color-salt-500);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  th,
+  td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+  }
+  thead {
+    background: var(--color-salt-100);
+
+    tr {
+      border-bottom: 2px solid var(--color-salt-500);
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--color-salt-500);
+    transition: background-color 150ms ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: var(--color-kale-100);
+    }
+  }
+}
