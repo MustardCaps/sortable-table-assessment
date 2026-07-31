@@ -1,14 +1,15 @@
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState } from 'react';
 
-import type { City } from "./api/getCities";
-import { searchCities } from "./api/searchCities";
+import type { City } from './api/getCities';
+import { searchCities } from './api/searchCities';
 
-import { RootLayout } from "./features/RootLayout";
+import { RootLayout } from './features/RootLayout';
 
-import SearchInput from "./components/SearchInput/SearchInput";
-import SortableTable from "./components/SortableTable/SortableTable";
+import SearchInput from './components/SearchInput/SearchInput';
+import SortableTable from './components/SortableTable/SortableTable';
 
-import { DEFAULT_PAGE_SIZE_OPTIONS } from "./components/SortableTable/TablePagination";
+import { DEFAULT_PAGE_SIZE_OPTIONS } from './components/SortableTable/TablePagination';
+import { SortOrder } from './api/getCities';
 
 const App = () => {
   const [cities, setCities] = useState<City[]>([]);
@@ -18,7 +19,9 @@ const App = () => {
     DEFAULT_PAGE_SIZE_OPTIONS[0],
   );
   const [totalPages, setTotalPages] = useState<number>(0);
-  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [sortBy, setSortBy] = useState<keyof City | null>(null);
+  const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.None);
 
   const onSearch = useCallback((term: string) => {
     setCurrentPage(1);
@@ -31,7 +34,7 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    searchCities({ currentPage, pageSize, searchTerm })
+    searchCities({ currentPage, pageSize, searchTerm, sortBy, sortOrder })
       .then(({ cities, totalPages }) => {
         setCities(cities);
         setTotalPages(totalPages);
@@ -40,10 +43,10 @@ const App = () => {
         setError(
           err instanceof Error
             ? err
-            : new Error("An unexpected error occurred"),
+            : new Error('An unexpected error occurred'),
         );
       });
-  }, [pageSize, currentPage, searchTerm]);
+  }, [pageSize, currentPage, searchTerm, sortBy, sortOrder]);
 
   return (
     <RootLayout>
@@ -58,15 +61,6 @@ const App = () => {
         onPageChange={setCurrentPage}
         onPageSizeChange={onPageSizeChange}
       />
-      {/* {error ? (
-        <div>{`Eek! ${error.message}`}</div>
-      ) : (
-        <div>
-          {cities.map((s) => (
-            <div key={s.id}>{JSON.stringify(s)}</div>
-          ))}
-        </div>
-      )} */}
     </RootLayout>
   );
 };

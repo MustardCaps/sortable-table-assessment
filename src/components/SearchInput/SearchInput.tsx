@@ -1,5 +1,6 @@
 import React, { useState, useEffect, memo } from "react";
 import type { ChangeEvent } from "react";
+import { FiSearch } from "react-icons/fi";
 import useDebounce from "../../hooks/useDebounce";
 import styles from "./SearchInput.module.css";
 import utils from "../../styles/utils.module.css";
@@ -28,18 +29,21 @@ function SearchInput({
 
   return (
     <form className={styles.searchInputWrapper}>
-      <label className={utils.visuallyHidden} htmlFor="search">
-        Search
-      </label>
-      <input
-        className={styles.searchInput}
-        id="search"
-        name="search"
-        type="text"
-        placeholder={placeholder}
-        value={searchTerm}
-        onChange={onSearchTermChange}
-      />
+      <div className={styles.searchInputInner}>
+        <FiSearch className={styles.searchIcon} aria-hidden="true" />
+        <label className={utils.visuallyHidden} htmlFor="search">
+          Search
+        </label>
+        <input
+          className={styles.searchInput}
+          id="search"
+          name="search"
+          type="text"
+          placeholder={placeholder}
+          value={searchTerm}
+          onChange={onSearchTermChange}
+        />
+      </div>
     </form>
   );
 }

@@ -1,4 +1,4 @@
-import { getCities } from "./getCities";
+import { getCities, SearchOptions } from './getCities';
 
 // searchCities is a thin orchestration layer over the raw getCities API call;
 // in production I'd likely wrap this with TanStack Query or similar for caching,
@@ -8,15 +8,17 @@ export async function searchCities({
   currentPage,
   pageSize,
   searchTerm,
-}: {
+  sortBy,
+  sortOrder,
+}: Pick<SearchOptions, 'searchTerm' | 'sortBy' | 'sortOrder'> & {
   currentPage: number;
   pageSize: number;
-  searchTerm: string;
 }) {
   const { cities, totalSize } = await getCities({
     limit: pageSize,
     offset: (currentPage - 1) * pageSize,
     searchTerm,
+    sortBy,
   });
   return { cities, totalPages: Math.ceil(totalSize / pageSize) };
 }
