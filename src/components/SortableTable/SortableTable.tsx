@@ -1,12 +1,13 @@
-import React from "react";
+import React from 'react';
 
 import TablePagination, {
   ITablePaginationProps,
   DEFAULT_PAGE_SIZE_OPTIONS,
-} from "./TablePagination";
-import { City } from "../../api/getCities";
+} from './TablePagination';
+import { City } from '../../api/getCities';
+import TableNoData from './TableNoData';
 
-import styles from "./SortableTable.module.css";
+import styles from './SortableTable.module.css';
 
 export interface ISortableTableProps extends ITablePaginationProps {
   data: City[];
@@ -21,7 +22,6 @@ function SortableTable({
   onPageChange,
   onPageSizeChange,
 }: ISortableTableProps) {
-  console.log("data", data);
   return (
     <div className={styles.tableContainer}>
       <table className={styles.dataTable}>
@@ -35,16 +35,24 @@ function SortableTable({
         </thead>
 
         <tbody>
-          {data.map(({ id, name, country, capital, population }) => {
-            return (
-              <tr key={id}>
-                <td>{name}</td>
-                <td>{country}</td>
-                <td>{capital}</td>
-                <td>{population}</td>
-              </tr>
-            );
-          })}
+          {data.length === 0 ? (
+            <tr>
+              <td colSpan={4}>
+                <TableNoData />
+              </td>
+            </tr>
+          ) : (
+            data.map(({ id, name, country, capital, population }) => {
+              return (
+                <tr key={id}>
+                  <td>{name}</td>
+                  <td>{country}</td>
+                  <td>{capital}</td>
+                  <td>{population}</td>
+                </tr>
+              );
+            })
+          )}
         </tbody>
       </table>
       <TablePagination
@@ -59,6 +67,6 @@ function SortableTable({
   );
 }
 
-SortableTable.displayName = "SortableTable";
+SortableTable.displayName = 'SortableTable';
 
 export default SortableTable;
