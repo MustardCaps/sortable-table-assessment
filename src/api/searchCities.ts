@@ -1,4 +1,4 @@
-import { getCities, SearchOptions } from './getCities';
+import { getCities, SearchOptions } from "./getCities";
 
 // searchCities is a thin orchestration layer over the raw getCities API call;
 // in production I'd likely wrap this with TanStack Query or similar for caching,
@@ -10,7 +10,7 @@ export async function searchCities({
   searchTerm,
   sortBy,
   sortOrder,
-}: Pick<SearchOptions, 'searchTerm' | 'sortBy' | 'sortOrder'> & {
+}: Pick<SearchOptions, "searchTerm" | "sortBy" | "sortOrder"> & {
   currentPage: number;
   pageSize: number;
 }) {
