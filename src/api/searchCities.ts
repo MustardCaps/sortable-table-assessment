@@ -19,6 +19,7 @@ export async function searchCities({
     offset: (currentPage - 1) * pageSize,
     searchTerm,
     sortBy,
+    sortOrder,
   });
   return { cities, totalPages: Math.ceil(totalSize / pageSize) };
 }

@@ -1,11 +1,11 @@
-import { cities } from '../data/worldcities/cities';
-import type { CityRaw } from '../data/worldcities/cities';
+import { cities } from "../data/worldcities/cities";
+import type { CityRaw } from "../data/worldcities/cities";
 
 // Enum as constant because we will need to share this with our column headers
 export const SortOrder = {
-  Asc: 'asc',
-  Desc: 'desc',
-  None: 'none',
+  Asc: "asc",
+  Desc: "desc",
+  None: "none",
 } as const;
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
@@ -33,7 +33,7 @@ export type CitiesResult = {
   totalSize: number;
 };
 
-const collator = new Intl.Collator('en', { sensitivity: 'base' });
+const collator = new Intl.Collator("en", { sensitivity: "base" });
 
 export const getCities = async ({
   limit = 10000,
@@ -46,8 +46,8 @@ export const getCities = async ({
   if (!searchTerm) {
     filteredList = [...cities];
   } else {
-    if (collator.compare(searchTerm, 'error') === 0) {
-      throw new Error('Something terrible just happened!');
+    if (collator.compare(searchTerm, "error") === 0) {
+      throw new Error("Something terrible just happened!");
     }
 
     filteredList = cities.filter(
@@ -83,7 +83,7 @@ export const getCities = async ({
 
       let diff = 0;
 
-      if (typeof aVal === 'number' && typeof bVal === 'number') {
+      if (typeof aVal === "number" && typeof bVal === "number") {
         diff = aVal - bVal;
       } else {
         diff = collator.compare(String(aVal), String(bVal));
