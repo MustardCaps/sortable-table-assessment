@@ -1,10 +1,21 @@
-import { cities } from "../data/worldcities/cities";
-import type { CityRaw } from "../data/worldcities/cities";
+import { cities } from '../data/worldcities/cities';
+import type { CityRaw } from '../data/worldcities/cities';
+
+// Enum as constant because we will need to share this with our column headers
+export const SortOrder = {
+  Asc: 'asc',
+  Desc: 'desc',
+  None: 'none',
+} as const;
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
 
 type SearchOptions = Partial<{
   limit: number;
   offset: number;
   searchTerm: string;
+  sortBy: keyof City | null; // 'name', 'population', 'country'
+  sortOrder: SortOrder;
 }>;
 
 export type City = {
@@ -22,19 +33,21 @@ export type CitiesResult = {
   totalSize: number;
 };
 
-const collator = new Intl.Collator("en", { sensitivity: "base" });
+const collator = new Intl.Collator('en', { sensitivity: 'base' });
 
 export const getCities = async ({
   limit = 10000,
   offset = 0,
+  sortBy = null,
+  sortOrder = SortOrder.None,
   searchTerm,
 }: SearchOptions = {}): Promise<CitiesResult> => {
   let filteredList: CityRaw[];
   if (!searchTerm) {
-    filteredList = cities;
+    filteredList = [...cities];
   } else {
-    if (collator.compare(searchTerm, "error") === 0) {
-      throw new Error("Something terrible just happened!");
+    if (collator.compare(searchTerm, 'error') === 0) {
+      throw new Error('Something terrible just happened!');
     }
 
     filteredList = cities.filter(
@@ -47,6 +60,39 @@ export const getCities = async ({
   }
 
   const totalSize = filteredList.length; // capture before slicing - get the total list
+
+  const rawKeyMap: Record<keyof City, number> = {
+    id: 0,
+    name: 1,
+    nameAscii: 2,
+    country: 3,
+    countryIso3: 4,
+    capital: 5,
+    population: 6,
+  };
+
+  // Sorting after slice would result in order within only one page instead of the
+  // full data set.
+  // Ideally this would be a DB query with an index as opposed to in-memory sort.
+  if (sortBy && sortOrder !== SortOrder.None) {
+    const rawIndex = rawKeyMap[sortBy];
+
+    filteredList.sort((a, b) => {
+      const aVal = a[rawIndex];
+      const bVal = b[rawIndex];
+
+      let diff = 0;
+
+      if (typeof aVal === 'number' && typeof bVal === 'number') {
+        diff = aVal - bVal;
+      } else {
+        diff = collator.compare(String(aVal), String(bVal));
+      }
+
+      return sortOrder === SortOrder.Desc ? -diff : diff;
+    });
+  }
+
   const citiesList = filteredList
     .slice(offset, offset + limit)
     .map((row: CityRaw) => ({
