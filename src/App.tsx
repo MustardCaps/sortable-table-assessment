@@ -1,14 +1,14 @@
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState } from 'react';
 
-import type { City } from "./api/getCities";
-import { searchCities } from "./api/searchCities";
+import type { City } from './api/getCities';
+import { searchCities } from './api/searchCities';
 
-import { RootLayout } from "./features/RootLayout";
+import { RootLayout } from './features/RootLayout';
 
-import SearchInput from "./components/SearchInput/SearchInput";
-import SortableTable from "./components/SortableTable/SortableTable";
+import SearchInput from './components/SearchInput/SearchInput';
+import SortableTable from './components/SortableTable/SortableTable';
 
-import { DEFAULT_PAGE_SIZE_OPTIONS } from "./components/SortableTable/TablePagination";
+import { DEFAULT_PAGE_SIZE_OPTIONS } from './components/SortableTable/TablePagination';
 
 const App = () => {
   const [cities, setCities] = useState<City[]>([]);
@@ -18,7 +18,7 @@ const App = () => {
     DEFAULT_PAGE_SIZE_OPTIONS[0],
   );
   const [totalPages, setTotalPages] = useState<number>(0);
-  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState<string>('');
 
   const onSearch = useCallback((term: string) => {
     setCurrentPage(1);
@@ -40,7 +40,7 @@ const App = () => {
         setError(
           err instanceof Error
             ? err
-            : new Error("An unexpected error occurred"),
+            : new Error('An unexpected error occurred'),
         );
       });
   }, [pageSize, currentPage, searchTerm]);
@@ -51,6 +51,7 @@ const App = () => {
       <SearchInput placeholder="Search for a city" onSearch={onSearch} />
       <SortableTable
         data={cities}
+        errorMessage={error?.message}
         currentPage={currentPage}
         pageSize={pageSize}
         totalPages={totalPages}

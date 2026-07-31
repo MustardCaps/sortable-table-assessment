@@ -1,20 +1,22 @@
-import React from "react";
+import React from 'react';
 
 import TablePagination, {
   ITablePaginationProps,
   DEFAULT_PAGE_SIZE_OPTIONS,
-} from "./TablePagination";
-import { City } from "../../api/getCities";
-import TableNoData from "./TableNoData";
+} from './TablePagination';
+import { City } from '../../api/getCities';
+import TableMessage, { TableMessageVariant } from './TableMessage';
 
-import styles from "./SortableTable.module.css";
+import styles from './SortableTable.module.css';
 
 export interface ISortableTableProps extends ITablePaginationProps {
   data: City[];
+  errorMessage?: string | null;
 }
 
 function SortableTable({
   data,
+  errorMessage,
   currentPage,
   pageSize,
   pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
@@ -22,6 +24,10 @@ function SortableTable({
   onPageChange,
   onPageSizeChange,
 }: ISortableTableProps) {
+  const messageVariant = errorMessage
+    ? TableMessageVariant.Error
+    : TableMessageVariant.Empty;
+
   return (
     <div className={styles.tableContainer}>
       <table className={styles.dataTable}>
@@ -35,10 +41,10 @@ function SortableTable({
         </thead>
 
         <tbody>
-          {data.length === 0 ? (
+          {data.length === 0 || errorMessage ? (
             <tr>
               <td colSpan={4}>
-                <TableNoData />
+                <TableMessage variant={messageVariant} message={errorMessage} />
               </td>
             </tr>
           ) : (
@@ -67,6 +73,6 @@ function SortableTable({
   );
 }
 
-SortableTable.displayName = "SortableTable";
+SortableTable.displayName = 'SortableTable';
 
 export default SortableTable;

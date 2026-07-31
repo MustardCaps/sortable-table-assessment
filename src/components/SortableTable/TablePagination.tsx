@@ -1,6 +1,6 @@
-import React from "react";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import styles from "./TablePagination.module.css";
+import React from 'react';
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import styles from './TablePagination.module.css';
 
 export interface ITablePaginationProps {
   currentPage: number;
@@ -46,21 +46,23 @@ function TablePagination({
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
+          aria-label="Previous page"
         >
-          <FiChevronLeft />
+          <FiChevronLeft aria-hidden="true" focusable="false" />
         </button>
         Page {currentPage} of {totalPages}
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
+          aria-label="Next page"
         >
-          <FiChevronRight />
+          <FiChevronRight aria-hidden="true" focusable="false" />
         </button>
       </div>
     </nav>
   );
 }
 
-TablePagination.displayName = "TablePagination";
+TablePagination.displayName = 'TablePagination';
 
 export default TablePagination;
