@@ -1,15 +1,44 @@
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState } from 'react';
 
-import type { City } from "./api/getCities";
-import { searchCities } from "./api/searchCities";
+import type { City } from './api/getCities';
+import { searchCities } from './api/searchCities';
 
-import { RootLayout } from "./features/RootLayout";
+import { RootLayout } from './features/RootLayout';
 
-import SearchInput from "./components/SearchInput/SearchInput";
-import SortableTable from "./components/SortableTable/SortableTable";
+import SearchInput from './components/SearchInput/SearchInput';
+import SortableTable, {
+  Column,
+} from './components/SortableTable/SortableTable';
 
-import { DEFAULT_PAGE_SIZE_OPTIONS } from "./components/SortableTable/TablePagination";
-import { SortOrder } from "./api/getCities";
+import { DEFAULT_PAGE_SIZE_OPTIONS } from './components/SortableTable/TablePagination';
+import { SortOrder } from './api/getCities';
+
+const columns: Column<City>[] = [
+  {
+    accessorKey: 'name',
+    label: 'Name',
+    sortable: true,
+    cell: (row) => row.name,
+  },
+  {
+    accessorKey: 'country',
+    label: 'Country',
+    sortable: true,
+    cell: (row) => row.country,
+  },
+  {
+    accessorKey: 'capital',
+    label: 'Capital',
+    sortable: true,
+    cell: (row) => row.capital,
+  },
+  {
+    accessorKey: 'population',
+    label: 'Population',
+    sortable: true,
+    cell: (row) => row.population,
+  },
+];
 
 const App = () => {
   const [cities, setCities] = useState<City[]>([]);
@@ -19,7 +48,7 @@ const App = () => {
     DEFAULT_PAGE_SIZE_OPTIONS[0],
   );
   const [totalPages, setTotalPages] = useState<number>(0);
-  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState<string>('');
   const [sortBy, setSortBy] = useState<keyof City | null>(null);
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.None);
 
@@ -36,6 +65,7 @@ const App = () => {
   useEffect(() => {
     searchCities({ currentPage, pageSize, searchTerm, sortBy, sortOrder })
       .then(({ cities, totalPages }) => {
+        setError(null);
         setCities(cities);
         setTotalPages(totalPages);
       })
@@ -43,7 +73,7 @@ const App = () => {
         setError(
           err instanceof Error
             ? err
-            : new Error("An unexpected error occurred"),
+            : new Error('An unexpected error occurred'),
         );
       });
   }, [pageSize, currentPage, searchTerm, sortBy, sortOrder]);
@@ -54,7 +84,9 @@ const App = () => {
       <SearchInput placeholder="Search for a city" onSearch={onSearch} />
       <SortableTable
         data={cities}
+        columns={columns}
         errorMessage={error?.message}
+        title="City List"
         currentPage={currentPage}
         pageSize={pageSize}
         totalPages={totalPages}

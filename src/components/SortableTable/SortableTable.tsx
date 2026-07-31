@@ -1,29 +1,40 @@
-import React from "react";
+import React from 'react';
 
 import TablePagination, {
   ITablePaginationProps,
   DEFAULT_PAGE_SIZE_OPTIONS,
-} from "./TablePagination";
-import { City } from "../../api/getCities";
-import TableMessage, { TableMessageVariant } from "./TableMessage";
+} from './TablePagination';
+import TableMessage, { TableMessageVariant } from './TableMessage';
 
-import styles from "./SortableTable.module.css";
+import styles from './SortableTable.module.css';
+import utils from '../../styles/utils.module.css';
 
-export interface ISortableTableProps extends ITablePaginationProps {
-  data: City[];
+export interface ISortableTableProps<T> extends ITablePaginationProps {
+  data: T[];
+  columns: Column<T>[];
   errorMessage?: string | null;
+  title?: string | null;
 }
 
-function SortableTable({
+export interface Column<T> {
+  accessorKey: keyof T;
+  label: string;
+  sortable?: boolean;
+  cell: (row: T) => React.ReactNode;
+}
+
+function SortableTable<T>({
   data,
+  columns,
   errorMessage,
+  title,
   currentPage,
   pageSize,
   pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
   totalPages,
   onPageChange,
   onPageSizeChange,
-}: ISortableTableProps) {
+}: ISortableTableProps<T>) {
   const messageVariant = errorMessage
     ? TableMessageVariant.Error
     : TableMessageVariant.Empty;
@@ -31,33 +42,31 @@ function SortableTable({
   return (
     <div className={styles.tableContainer}>
       <table className={styles.dataTable}>
+        {title && <caption className={utils.visuallyHidden}>{title}</caption>}
         <thead>
           <tr>
-            <th>name</th>
-            <th>country</th>
-            <th>capital</th>
-            <th>population</th>
+            {columns.map(({ label, sortable }) => {
+              console.log(sortable);
+              return <th>{label}</th>;
+            })}
           </tr>
         </thead>
 
         <tbody>
           {data.length === 0 || errorMessage ? (
             <tr>
-              <td colSpan={4}>
+              <td colSpan={columns.length}>
                 <TableMessage variant={messageVariant} message={errorMessage} />
               </td>
             </tr>
           ) : (
-            data.map(({ id, name, country, capital, population }) => {
-              return (
-                <tr key={id}>
-                  <td>{name}</td>
-                  <td>{country}</td>
-                  <td>{capital}</td>
-                  <td>{population}</td>
-                </tr>
-              );
-            })
+            data.map((row, index) => (
+              <tr key={index}>
+                {columns.map((column) => (
+                  <td key={String(column.accessorKey)}>{column.cell(row)}</td>
+                ))}
+              </tr>
+            ))
           )}
         </tbody>
       </table>
@@ -73,6 +82,6 @@ function SortableTable({
   );
 }
 
-SortableTable.displayName = "SortableTable";
+SortableTable.displayName = 'SortableTable';
 
 export default SortableTable;
