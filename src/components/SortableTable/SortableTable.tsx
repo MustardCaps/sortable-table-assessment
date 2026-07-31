@@ -1,12 +1,12 @@
-import React from 'react';
+import React from "react";
 
 import TablePagination, {
   ITablePaginationProps,
   DEFAULT_PAGE_SIZE_OPTIONS,
-} from './TablePagination';
-import { City } from '../../api/getCities';
+} from "./TablePagination";
+import { City } from "../../api/getCities";
 
-import styles from './SortableTable.module.css';
+import styles from "./SortableTable.module.css";
 
 export interface ISortableTableProps extends ITablePaginationProps {
   data: City[];
@@ -21,7 +21,7 @@ function SortableTable({
   onPageChange,
   onPageSizeChange,
 }: ISortableTableProps) {
-  console.log('data', data);
+  console.log("data", data);
   return (
     <div className={styles.tableContainer}>
       <table className={styles.dataTable}>
@@ -59,6 +59,6 @@ function SortableTable({
   );
 }
 
-SortableTable.displayName = 'SortableTable';
+SortableTable.displayName = "SortableTable";
 
 export default SortableTable;

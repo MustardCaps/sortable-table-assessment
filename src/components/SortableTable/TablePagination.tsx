@@ -1,6 +1,6 @@
-import React from 'react';
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
-import styles from './TablePagination.module.css';
+import React from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import styles from "./TablePagination.module.css";
 
 export interface ITablePaginationProps {
   currentPage: number;
@@ -61,6 +61,6 @@ function TablePagination({
   );
 }
 
-TablePagination.displayName = 'TablePagination';
+TablePagination.displayName = "TablePagination";
 
 export default TablePagination;

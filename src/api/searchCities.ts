@@ -1,4 +1,4 @@
-import { getCities } from './getCities';
+import { getCities } from "./getCities";
 
 // searchCities is a thin orchestration layer over the raw getCities API call;
 // in production I'd likely wrap this with TanStack Query or similar for caching,

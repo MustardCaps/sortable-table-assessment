@@ -1,5 +1,5 @@
-import { cities } from '../data/worldcities/cities';
-import type { CityRaw } from '../data/worldcities/cities';
+import { cities } from "../data/worldcities/cities";
+import type { CityRaw } from "../data/worldcities/cities";
 
 type SearchOptions = Partial<{
   limit: number;
@@ -22,7 +22,7 @@ export type CitiesResult = {
   totalSize: number;
 };
 
-const collator = new Intl.Collator('en', { sensitivity: 'base' });
+const collator = new Intl.Collator("en", { sensitivity: "base" });
 
 export const getCities = async ({
   limit = 10000,
@@ -33,8 +33,8 @@ export const getCities = async ({
   if (!searchTerm) {
     filteredList = cities;
   } else {
-    if (collator.compare(searchTerm, 'error') === 0) {
-      throw new Error('Something terrible just happened!');
+    if (collator.compare(searchTerm, "error") === 0) {
+      throw new Error("Something terrible just happened!");
     }
 
     filteredList = cities.filter(
