@@ -1,10 +1,10 @@
-import React from 'react';
-import classNames from 'classnames';
-import styles from './TableMessage.module.css';
+import React from "react";
+import classNames from "classnames";
+import styles from "./TableMessage.module.css";
 
 export const TableMessageVariant = {
-  Empty: 'empty',
-  Error: 'error',
+  Empty: "empty",
+  Error: "error",
 } as const;
 
 type TableMessageVariant =
@@ -16,15 +16,15 @@ interface ITableMessageProps {
 }
 
 function TableMessage({
-  message = 'No results found',
-  variant = 'empty',
+  message = "No results found",
+  variant = "empty",
 }: ITableMessageProps) {
   return (
     <div
       className={classNames(styles.noData, {
-        [styles.errorText]: variant === 'error',
+        [styles.errorText]: variant === "error",
       })}
-      role={variant === 'error' ? 'alert' : undefined}
+      role={variant === "error" ? "alert" : undefined}
     >
       {message}
     </div>
