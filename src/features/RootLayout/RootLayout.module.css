@@ -3,9 +3,9 @@
   grid-template-columns: 1fr;
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    "header"
-    "main"
-    "footer";
+    'header'
+    'main'
+    'footer';
 }
 
 .header {
@@ -16,6 +16,7 @@
 .main {
   grid-area: main;
   padding: 1rem;
+  min-width: 0;
 }
 
 .footer {

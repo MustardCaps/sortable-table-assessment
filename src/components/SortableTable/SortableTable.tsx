@@ -1,16 +1,16 @@
-import React from "react";
+import React from 'react';
 
 import TablePagination, {
   ITablePaginationProps,
   DEFAULT_PAGE_SIZE_OPTIONS,
-} from "./TablePagination";
-import TableMessage, { TableMessageVariant } from "./TableMessage";
-import TableHeaderSort from "./TableHeaderSort";
-import { SortOrder } from "../../api/getCities";
-import { ISortState } from "./TableHeaderSort";
+} from './TablePagination';
+import TableMessage, { TableMessageVariant } from './TableMessage';
+import TableHeaderSort from './TableHeaderSort';
+import { SortOrder } from '../../api/getCities';
+import { ISortState } from './TableHeaderSort';
 
-import styles from "./SortableTable.module.css";
-import utils from "../../styles/utils.module.css";
+import styles from './SortableTable.module.css';
+import utils from '../../styles/utils.module.css';
 
 export interface ISortableTableProps<T>
   extends ITablePaginationProps, ISortState<T> {
@@ -48,42 +48,47 @@ function SortableTable<T>({
 
   return (
     <div className={styles.tableContainer}>
-      <table className={styles.dataTable}>
-        {title && <caption className={utils.visuallyHidden}>{title}</caption>}
-        <thead>
-          <tr>
-            {columns.map((column) => {
-              return (
-                <TableHeaderSort
-                  key={column.label}
-                  sortBy={sortBy}
-                  sortOrder={sortOrder}
-                  onSortClick={onSortClick}
-                  column={column}
-                />
-              );
-            })}
-          </tr>
-        </thead>
-
-        <tbody>
-          {data.length === 0 || errorMessage ? (
+      <div className={styles.tableScrollWrapper}>
+        <table className={styles.dataTable}>
+          {title && <caption className={utils.visuallyHidden}>{title}</caption>}
+          <thead>
             <tr>
-              <td colSpan={columns.length}>
-                <TableMessage variant={messageVariant} message={errorMessage} />
-              </td>
+              {columns.map((column) => {
+                return (
+                  <TableHeaderSort
+                    key={column.label}
+                    sortBy={sortBy}
+                    sortOrder={sortOrder}
+                    onSortClick={onSortClick}
+                    column={column}
+                  />
+                );
+              })}
             </tr>
-          ) : (
-            data.map((row, index) => (
-              <tr key={index}>
-                {columns.map((column) => (
-                  <td key={String(column.accessorKey)}>{column.cell(row)}</td>
-                ))}
+          </thead>
+
+          <tbody>
+            {data.length === 0 || errorMessage ? (
+              <tr>
+                <td colSpan={columns.length}>
+                  <TableMessage
+                    variant={messageVariant}
+                    message={errorMessage}
+                  />
+                </td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+            ) : (
+              data.map((row, index) => (
+                <tr key={index}>
+                  {columns.map((column) => (
+                    <td key={String(column.accessorKey)}>{column.cell(row)}</td>
+                  ))}
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
       <TablePagination
         currentPage={currentPage}
         pageSize={pageSize}
@@ -96,6 +101,6 @@ function SortableTable<T>({
   );
 }
 
-SortableTable.displayName = "SortableTable";
+SortableTable.displayName = 'SortableTable';
 
 export default SortableTable;
