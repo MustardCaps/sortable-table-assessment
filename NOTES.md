@@ -2,6 +2,8 @@
 
 All P0s done. Also did tri-state sort and dynamic page size (P1/P2) since I had time.
 
+I've seen this pattern play out a lot in my career: a prototype goes over well, and then it gets rushed straight into production before anyone circles back to build it "the right way." When that happens, code built loosely just means more cleanup later, and you rarely get the chance to re-architect it properly once it's live and depended on. So even on something explicitly scoped as a prototype, I try to use solid practices from the start — it means less rework and fewer surprises if this ever does end up going further than intended.
+
 ## Beyond the minimum ask
 
 Things I built that weren't strictly required:
