@@ -1,9 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import TableHeaderSort from './TableHeaderSort';
-import { SortOrder } from '../../api/getCities';
+import { render, screen } from "@testing-library/react";
+import TableHeaderSort from "./TableHeaderSort";
+import { SortOrder } from "../../api/getCities";
 
-describe('TableHeaderSort', () => {
-  it('renders', () => {
+describe("TableHeaderSort", () => {
+  it("renders", () => {
     render(
       <table>
         <thead>
@@ -13,8 +13,8 @@ describe('TableHeaderSort', () => {
               sortOrder={SortOrder.Asc}
               onSortClick={jest.fn()}
               column={{
-                label: 'City',
-                accessorKey: 'city',
+                label: "City",
+                accessorKey: "city",
                 sortable: true,
                 cell: (row) => row.city,
               }}
@@ -24,6 +24,6 @@ describe('TableHeaderSort', () => {
       </table>,
     );
 
-    expect(screen.getByText('City')).toBeInTheDocument();
+    expect(screen.getByText("City")).toBeInTheDocument();
   });
 });

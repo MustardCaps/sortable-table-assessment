@@ -1,16 +1,16 @@
-import { render, screen } from '@testing-library/react';
-import SortableTable from './SortableTable';
-import { SortOrder } from '../../api/getCities';
+import { render, screen } from "@testing-library/react";
+import SortableTable from "./SortableTable";
+import { SortOrder } from "../../api/getCities";
 
-describe('SortableTable', () => {
-  it('renders', () => {
+describe("SortableTable", () => {
+  it("renders", () => {
     render(
       <SortableTable<{ city: string }>
         data={[]}
         columns={[
           {
-            accessorKey: 'city',
-            label: 'City',
+            accessorKey: "city",
+            label: "City",
             sortable: true,
             cell: (row) => row.city,
           },
@@ -25,6 +25,6 @@ describe('SortableTable', () => {
       />,
     );
 
-    expect(screen.getByText('City')).toBeInTheDocument();
+    expect(screen.getByText("City")).toBeInTheDocument();
   });
 });

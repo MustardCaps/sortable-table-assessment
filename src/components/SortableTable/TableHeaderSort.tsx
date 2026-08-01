@@ -1,7 +1,7 @@
-import { FaSortUp, FaSortDown, FaSort } from 'react-icons/fa';
-import { SortOrder } from '../../api/getCities';
-import { Column } from './SortableTable';
-import styles from './TableHeaderSort.module.css';
+import { FaSortUp, FaSortDown, FaSort } from "react-icons/fa";
+import { SortOrder } from "../../api/getCities";
+import { Column } from "./SortableTable";
+import styles from "./TableHeaderSort.module.css";
 
 export interface ISortState<T> {
   sortBy: keyof T | null;
@@ -31,9 +31,9 @@ function TableHeaderSort<T>({
       aria-sort={
         isActive
           ? sortOrder === SortOrder.Desc
-            ? 'descending'
-            : 'ascending'
-          : 'none'
+            ? "descending"
+            : "ascending"
+          : "none"
       }
       onClick={() => {
         onSortClick(column.accessorKey);
