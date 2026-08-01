@@ -1,40 +1,40 @@
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState } from 'react';
 
-import type { City } from "./api/getCities";
-import { searchCities } from "./api/searchCities";
+import type { City } from './api/getCities';
+import { searchCities } from './api/searchCities';
 
-import { RootLayout } from "./features/RootLayout";
+import { RootLayout } from './features/RootLayout';
 
-import SearchInput from "./components/SearchInput/SearchInput";
+import SearchInput from './components/SearchInput/SearchInput';
 import SortableTable, {
   Column,
-} from "./components/SortableTable/SortableTable";
+} from './components/SortableTable/SortableTable';
 
-import { DEFAULT_PAGE_SIZE_OPTIONS } from "./components/SortableTable/TablePagination";
-import { SortOrder } from "./api/getCities";
+import { DEFAULT_PAGE_SIZE_OPTIONS } from './components/SortableTable/TablePagination';
+import { SortOrder } from './api/getCities';
 
 const columns: Column<City>[] = [
   {
-    accessorKey: "name",
-    label: "Name",
+    accessorKey: 'name',
+    label: 'Name',
     sortable: true,
     cell: (row) => row.name,
   },
   {
-    accessorKey: "country",
-    label: "Country",
+    accessorKey: 'country',
+    label: 'Country',
     sortable: true,
     cell: (row) => row.country,
   },
   {
-    accessorKey: "capital",
-    label: "Capital",
+    accessorKey: 'capital',
+    label: 'Capital',
     sortable: true,
     cell: (row) => row.capital,
   },
   {
-    accessorKey: "population",
-    label: "Population",
+    accessorKey: 'population',
+    label: 'Population',
     sortable: true,
     cell: (row) => row.population,
   },
@@ -48,7 +48,7 @@ const App = () => {
     DEFAULT_PAGE_SIZE_OPTIONS[0],
   );
   const [totalPages, setTotalPages] = useState<number>(0);
-  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState<string>('');
   const [sortBy, setSortBy] = useState<keyof City | null>(null);
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.None);
 
@@ -62,6 +62,26 @@ const App = () => {
     setPageSize(pageSize);
   }, []);
 
+  // Simple UX pattern is 1 click for ASC, 2nd click for DESC, 3rd click resets
+  const onSortClick = useCallback(
+    (accessorKey: keyof City) => {
+      setCurrentPage(1);
+      if (sortBy !== accessorKey) {
+        // Set the new column sort and make the accessory key Ascending (first click)
+        setSortBy(accessorKey);
+        setSortOrder(SortOrder.Asc);
+      } else if (sortOrder === SortOrder.Asc) {
+        // Second click...change to descending
+        setSortOrder(SortOrder.Desc);
+      } else {
+        // Third click...reset the sort.
+        setSortBy(null);
+        setSortOrder(SortOrder.None);
+      }
+    },
+    [sortBy, sortOrder],
+  );
+
   useEffect(() => {
     searchCities({ currentPage, pageSize, searchTerm, sortBy, sortOrder })
       .then(({ cities, totalPages }) => {
@@ -73,7 +93,7 @@ const App = () => {
         setError(
           err instanceof Error
             ? err
-            : new Error("An unexpected error occurred"),
+            : new Error('An unexpected error occurred'),
         );
       });
   }, [pageSize, currentPage, searchTerm, sortBy, sortOrder]);
@@ -90,6 +110,9 @@ const App = () => {
         currentPage={currentPage}
         pageSize={pageSize}
         totalPages={totalPages}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+        onSortClick={onSortClick}
         onPageChange={setCurrentPage}
         onPageSizeChange={onPageSizeChange}
       />

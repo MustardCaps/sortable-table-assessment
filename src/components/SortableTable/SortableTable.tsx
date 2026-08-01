@@ -1,15 +1,19 @@
-import React from "react";
+import React from 'react';
 
 import TablePagination, {
   ITablePaginationProps,
   DEFAULT_PAGE_SIZE_OPTIONS,
-} from "./TablePagination";
-import TableMessage, { TableMessageVariant } from "./TableMessage";
+} from './TablePagination';
+import TableMessage, { TableMessageVariant } from './TableMessage';
+import TableHeaderSort from './TableHeaderSort';
+import { SortOrder } from '../../api/getCities';
+import { ISortState } from './TableHeaderSort';
 
-import styles from "./SortableTable.module.css";
-import utils from "../../styles/utils.module.css";
+import styles from './SortableTable.module.css';
+import utils from '../../styles/utils.module.css';
 
-export interface ISortableTableProps<T> extends ITablePaginationProps {
+export interface ISortableTableProps<T>
+  extends ITablePaginationProps, ISortState<T> {
   data: T[];
   columns: Column<T>[];
   errorMessage?: string | null;
@@ -34,6 +38,9 @@ function SortableTable<T>({
   totalPages,
   onPageChange,
   onPageSizeChange,
+  onSortClick,
+  sortBy = null,
+  sortOrder = SortOrder.None,
 }: ISortableTableProps<T>) {
   const messageVariant = errorMessage
     ? TableMessageVariant.Error
@@ -45,9 +52,16 @@ function SortableTable<T>({
         {title && <caption className={utils.visuallyHidden}>{title}</caption>}
         <thead>
           <tr>
-            {columns.map(({ label, sortable }) => {
-              console.log(sortable);
-              return <th>{label}</th>;
+            {columns.map((column) => {
+              return (
+                <TableHeaderSort
+                  key={column.label}
+                  sortBy={sortBy}
+                  sortOrder={sortOrder}
+                  onSortClick={onSortClick}
+                  column={column}
+                />
+              );
             })}
           </tr>
         </thead>
@@ -82,6 +96,6 @@ function SortableTable<T>({
   );
 }
 
-SortableTable.displayName = "SortableTable";
+SortableTable.displayName = 'SortableTable';
 
 export default SortableTable;
