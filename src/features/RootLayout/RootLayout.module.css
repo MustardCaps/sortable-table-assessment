@@ -16,6 +16,7 @@
 .main {
   grid-area: main;
   padding: 1rem;
+  min-width: 0;
 }
 
 .footer {

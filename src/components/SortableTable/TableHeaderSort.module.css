@@ -1,0 +1,6 @@
+.tableHeader {
+  cursor: pointer;
+  &:hover {
+    background: var(--color-salt-300);
+  }
+}
