@@ -1,0 +1,8 @@
+.noData {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-salt-900);
+}
+.errorText {
+  color: var(--color-guava-500);
+}
